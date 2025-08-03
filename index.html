@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAFGRAPHICSD - Service Proposal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+            border: 2px solid #ddd;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 2px,
+                rgba(255,255,255,0.05) 2px,
+                rgba(255,255,255,0.05) 4px
+            );
+            animation: movePattern 20s linear infinite;
+        }
+        
+        @keyframes movePattern {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .company-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .services {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contract-title {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-bottom: 4px solid #2c3e50;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .client-input-section {
+            background: #f8f9fa;
+            border: 2px dashed #666;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .client-input-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .input-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .client-name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .client-name-input:focus {
+            outline: none;
+            border-color: #666;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+            transform: scale(1.02);
+        }
+        
+        .contract-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #fafbfc;
+            border-radius: 12px;
+            border-left: 5px solid #666;
+            transition: all 0.3s ease;
+        }
+        
+        .contract-section:hover {
+            background: #f1f3f4;
+            transform: translateX(5px);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-number {
+            background: #666;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .section-content {
+            color: #34495e;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        .highlight {
+            background: #333;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .client-placeholder {
+            background: #666;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .signature-section {
+            background: #f0f0f0;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 40px;
+            border: 2px solid #999;
+        }
+        
+        .signature-title {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .signature-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .signature-box {
+            text-align: center;
+        }
+        
+        .signature-input {
+            width: 100%;
+            height: 80px;
+            border: 2px solid #95a5a6;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 1.2rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            background: white;
+            transition: all 0.3s ease;
+            resize: none;
+        }
+        
+        .signature-input:focus {
+            outline: none;
+            border-color: #333;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+        }
+        
+        .signature-label {
+            margin-top: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+        
+        .download-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+        }
+        
+        .download-btn {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .download-btn:hover {
+            background: #555;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .signature-boxes {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .company-name {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+        }
+        
+        .status-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .status-indicator.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-indicator" id="statusIndicator"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="company-name">LAFGRAPHICSD</h1>
+            <div class="services">
+                📑 Graphic Design | Video Production & Editing<br>
+                📸 Photography | Motion Graphics | 3D | Website<br>
+                🎨 Illustration | Artificial Intelligence
+            </div>
+        </div>
+        
+        <div class="contract-title">
+            📑 SERVICE CONTRACT 📑
+        </div>
+        
+        <div class="content">
+            <div class="client-input-section">
+                <label class="input-label" for="clientName">👤 Client Name</label>
+                <input 
+                    type="text" 
+                    id="clientName" 
+                    class="client-name-input" 
+                    placeholder="Enter your full name"
+                    onchange="updateClientName()"
+                >
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    CONTRACT OBJECT
+                </h2>
+                <div class="section-content">
+                    Luis Anthony (LAFGRAPHICSD) commits to perform the services detailed in the proposal accepted by 
+                    <span class="client-placeholder" id="clientName1">[Client Name]</span> 
+                    under the terms described below.
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    DELIVERY TIMEFRAME
+                </h2>
+                <div class="section-content">
+                    The project will be delivered depending on the requested service with a 
+                    <span class="highlight">usual timeframe of 2 to 3 days</span> after receiving the initial payment.
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    PAYMENT
+                </h2>
+                <div class="section-content">
+                    • <span class="highlight">50% of the total cost</span> will be paid before starting the project.<br>
+                    • The <span class="highlight">remaining 50%</span> will be paid upon final delivery.<br>
+                    • Final files will be delivered once payment is completed.
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    RIGHTS AND USAGE
+                </h2>
+                <div class="section-content">
+                    • <span class="client-placeholder" id="clientName2">[Client Name]</span> obtains 
+                    <span class="highlight">commercial usage rights</span> over the final designs.<br>
+                    • Luis Anthony (LAFGRAPHICSD) retains copyright over the creative process and may showcase the work in their portfolio.
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    MODIFICATIONS
+                </h2>
+                <div class="section-content">
+                    <span class="client-placeholder" id="clientName3">[Client Name]</span> will have the right to up to 
+                    <span class="highlight">2 rounds of revisions</span>. Additional changes may incur extra costs.
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">6</span>
+                    CANCELLATION
+                </h2>
+                <div class="section-content">
+                    In case of cancellation by <span class="client-placeholder" id="clientName4">[Client Name]</span> 
+                    the advance payment will not be refundable. If Luis Anthony (LAFGRAPHICSD) cancels the project, 
+                    <span class="highlight">100% of the paid amount</span> will be refunded.
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">7</span>
+                    CONFIDENTIALITY
+                </h2>
+                <div class="section-content">
+                    Both parties agree to maintain <span class="highlight">confidentiality</span> regarding project details and shared information.
+                </div>
+            </div>
+            
+            <div class="signature-section">
+                <h3 class="signature-title">✍️ CONTRACT SIGNATURES</h3>
+                <div class="signature-boxes">
+                    <div class="signature-box">
+                        <textarea 
+                            class="signature-input" 
+                            id="clientSignature"
+                            placeholder="Client signature..."
+                        ></textarea>
+                        <div class="signature-label" id="clientSignatureLabel">Client Signature</div>
+                    </div>
+                    <div class="signature-box">
+                        <textarea 
+                            class="signature-input" 
+                            id="providerSignature"
+                            placeholder="Provider signature..."
+                        ></textarea>
+                        <div class="signature-label">Provider Signature<br>Luis Anthony (LAFGRAPHICSD)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="download-section">
+                <button class="download-btn" onclick="generatePDF()">
+                    📄 Download Signed Contract
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            © 2025 LAFGRAPHICSD - Professional Design and Multimedia Services
+        </div>
+    </div>
+    
+    <script>
+        function updateClientName() {
+            const clientNameInput = document.getElementById('clientName');
+            const clientName = clientNameInput.value.trim();
+            
+            // Update all client name placeholders
+            const placeholders = document.querySelectorAll('.client-placeholder');
+            const signatureLabel = document.getElementById('clientSignatureLabel');
+            
+            placeholders.forEach(placeholder => {
+                placeholder.textContent = clientName || '[Client Name]';
+                if (clientName) {
+                    placeholder.style.background = '#333';
+                } else {
+                    placeholder.style.background = '#666';
+                }
+            });
+            
+            signatureLabel.textContent = 'Client Signature';
+            
+            // Show status
+            showStatus(clientName ? 'Name updated ✓' : 'Name cleared');
+        }
+        
+        function showStatus(message) {
+            const indicator = document.getElementById('statusIndicator');
+            indicator.textContent = message;
+            indicator.classList.add('show');
+            
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+        
+        function generatePDF() {
+            const clientName = document.getElementById('clientName').value.trim();
+            const clientSignature = document.getElementById('clientSignature').value.trim();
+            const providerSignature = document.getElementById('providerSignature').value.trim();
+            
+            if (!clientName) {
+                alert('Please enter the client name before generating the PDF.');
+                document.getElementById('clientName').focus();
+                return;
+            }
+            
+            if (!clientSignature) {
+                alert('Please sign the contract before generating the PDF.');
+                document.getElementById('clientSignature').focus();
+                return;
+            }
+            
+            // In a real implementation, this would generate an actual PDF
+            // For this demo, we'll show completion status
+            showStatus('Contract completed! 🎉');
+            
+            // Simulate PDF generation
+            setTimeout(() => {
+                const contractData = {
+                    clientName: clientName,
+                    clientSignature: clientSignature,
+                    providerSignature: providerSignature,
+                    date: new Date().toLocaleDateString('en-US'),
+                    services: 'Graphic Design, Video Production & Editing, Photography, Motion Graphics, 3D, Website, Illustration, Artificial Intelligence'
+                };
+                
+                console.log('Contract data:', contractData);
+                alert(`Contract generated successfully!\n\nClient: ${clientName}\nDate: ${contractData.date}\n\nIn a real implementation, the PDF would download here.`);
+            }, 1500);
+        }
+        
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.contract-section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideUp 0.6s ease-out';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+        
+        // Add typing effect for company name
+        window.addEventListener('load', function() {
+            const companyName = document.querySelector('.company-name');
+            const text = companyName.textContent;
+            companyName.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    companyName.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            };
+            
+            setTimeout(typeWriter, 500);
+        });
+    </script>
+</body>
+</html>
